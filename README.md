@@ -1,6 +1,6 @@
 # Una stella per Gaia ✦
 
-Sito statico responsive, realizzato con HTML, CSS e JavaScript vanilla. La mappa astronomica è fornita da [Aladin Lite v3](https://cds-astro.github.io/aladin-lite/).
+Sito statico responsive, realizzato con HTML, CSS e JavaScript vanilla. La mappa è un cielo illustrativo personalizzato disegnato in Canvas, senza librerie esterne.
 
 ## Anteprima locale
 
@@ -37,6 +37,5 @@ La conversione in gradi decimali avviene nel browser. Per RA si moltiplicano le 
 
 ## Note
 
-- La mappa richiede una connessione internet e il caricamento della libreria Aladin Lite.
-- Il logo/link di Aladin Lite è lasciato visibile nella mappa, come richiesto dalle condizioni d'uso del progetto.
-- Le coordinate identificano una posizione nel cielo; il marker è un riferimento grafico inserito sulla mappa, non una conferma che il catalogo astronomico riconosca un nome commerciale assegnato alla stella.
+- La mappa personalizzata è un'illustrazione interattiva: stelle e costellazioni decorative non provengono da un catalogo astronomico e non sono una rappresentazione scientifica in scala.
+- Le coordinate inserite sono mostrate come riferimento del regalo; il punto dorato evidenzia simbolicamente la stella di Gaia.

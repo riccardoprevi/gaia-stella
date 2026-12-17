@@ -11,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js" charset="utf-8" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -115,16 +114,21 @@
           <div><span class="map-overline">LA MAPPA DEL CIELO</span><h3>Il tuo punto nell'universo</h3></div>
           <span class="map-status" id="map-status"><i></i> IN ATTESA</span>
         </div>
-        <div class="map-frame">
-          <div id="aladin-lite-div" aria-label="Mappa astronomica interattiva"></div>
-          <div class="map-loading" id="map-loading"><span class="loader-star">✦</span><p>Stiamo preparando il cielo...</p></div>
-          <div class="map-crosshair" aria-hidden="true">✧</div>
+        <div class="map-frame map-frame--custom">
+          <canvas id="star-map" role="img" aria-label="Mappa stellare illustrativa personalizzata con la posizione della stella di Gaia evidenziata"></canvas>
+          <div class="map-overlay map-overlay--top"><span>SKY CHART · ICRS</span><span>✦ GAIA'S STAR</span></div>
+          <div class="map-overlay map-overlay--bottom"><span>18h 05m 48.5s</span><span>−30° 25′ 26.7″</span></div>
+          <div class="map-controls" aria-label="Controlli della mappa">
+            <button type="button" id="zoom-in" aria-label="Ingrandisci la mappa">+</button>
+            <button type="button" id="zoom-out" aria-label="Riduci la mappa">−</button>
+          </div>
+          <div class="map-target-caption" aria-hidden="true"><i></i> LA TUA STELLA</div>
         </div>
         <div class="map-footer">
           <div><span class="map-footer-label">POSIZIONE DELLA STELLA</span><strong id="coordinate-output">18h 05m 48.5s&nbsp; / &nbsp;−30° 25′ 26.7″</strong></div>
           <button class="text-button" id="center-star" type="button">CENTRA LA STELLA <span>↗</span></button>
         </div>
-        <p class="map-disclaimer">Mappa astronomica interattiva fornita da Aladin Lite · Centre de Données astronomiques de Strasbourg.</p>
+        <p class="map-disclaimer">Illustrazione stellare personalizzata: le stelle decorative non rappresentano un catalogo astronomico in scala.</p>
       </div>
     </section>
 
