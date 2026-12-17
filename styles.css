@@ -22,10 +22,15 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Stellarium Web embed */
-.map-frame--stellarium{background:#050a16;isolation:isolate}
-.map-frame--stellarium iframe{display:block;width:100%;height:100%;border:0;background:#050a16}
+.map-frame--engine{background:#030712;isolation:isolate}
+.map-frame--engine canvas{display:block;width:100%;height:100%;touch-action:pan-x pan-y;outline:0}
+.engine-loading{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#e5d4ae;background:radial-gradient(ellipse at center,rgba(28,39,67,.85),rgba(3,7,18,.98));font:12px var(--sans);letter-spacing:1px;z-index:1}
+.engine-loading[hidden]{display:none}
+.engine-loading.is-error{color:#f0c4bd;line-height:1.7}
+.engine-target-label{position:absolute;right:16px;top:15px;z-index:2;padding:8px 11px;background:rgba(5,10,22,.78);border:1px solid rgba(226,202,150,.35);color:#f1d9a8;font-size:8px;letter-spacing:1.4px;pointer-events:none;backdrop-filter:blur(8px)}
+.engine-target-label[hidden]{display:none}
 .stellarium-corner-label{position:absolute;top:15px;left:16px;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 11px;background:rgba(5,10,22,.72);border:1px solid rgba(226,202,150,.22);color:rgba(226,216,193,.82);font-size:8px;letter-spacing:1.5px;pointer-events:none;backdrop-filter:blur(8px)}
 .stellarium-live-dot{width:6px;height:6px;border-radius:50%;background:#9bc6a7;box-shadow:0 0 9px #9bc6a7}
 .map-frame--stellarium:after{display:none}
 .map-footer .text-button{display:inline-block;text-decoration:none}
-@media(max-width:480px){.stellarium-corner-label{top:10px;left:10px;font-size:7px}}
+@media(max-width:480px){.stellarium-corner-label{top:10px;left:10px;font-size:7px}.engine-target-label{top:48px;right:10px;font-size:7px}}

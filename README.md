@@ -2,38 +2,39 @@
 
 Sito statico responsive realizzato in HTML, CSS e JavaScript vanilla.
 
-## Mappa astronomica
+## Stellarium Web Engine (integrazione diretta)
 
-La sezione della mappa incorpora il planetario pubblico **Stellarium Web** tramite iframe (`https://stellarium-web.org/`). La pagina mantiene il modulo per inserire e validare le coordinate RA/DEC, mostrando i valori convertiti nel formato del certificato.
+La mappa usa il vero **Stellarium Web Engine**, il renderer astronomico WebGL/WebAssembly ufficiale, non un iframe verso Stellarium Web. Il workflow GitHub Actions in `.github/workflows/deploy-pages.yml` scarica il repository ufficiale, compila il motore con Emscripten e pubblica i file JavaScript e WebAssembly insieme al sito.
 
-**Limite dell'integrazione iframe:** per motivi di sicurezza del browser, una pagina esterna incorporata non può essere controllata liberamente dal JavaScript di questo sito. Di conseguenza il modulo aggiorna le coordinate visualizzate nel sito, ma non sposta automaticamente la visuale dentro Stellarium. Per farlo serve integrare direttamente Stellarium Web Engine, non il sito web in iframe.
+Quando il motore è pronto, `script.js` carica i cataloghi di cielo di esempio distribuiti con il repository ufficiale (stelle, costellazioni, oggetti deep-sky, Via Lattea e pianeti), crea un oggetto stellare nel motore usando le coordinate RA/DEC del modulo, lo seleziona e centra la visuale con `pointAndLock`. La stella è un target personalizzato alle coordinate del certificato: non è una certificazione che esista un oggetto catalogato con quel nome.
 
-## Integrazione diretta di Stellarium Web Engine
+### Pubblicazione su GitHub Pages
 
-Il vero Stellarium Web Engine è un motore WebGL/WASM open source. Il repository ufficiale documenta la compilazione dei file `stellarium-web-engine.js` e `stellarium-web-engine.wasm` tramite Emscripten e SCons (`make js`), oltre alla configurazione delle sorgenti dati stellari. Non è distribuito dal progetto come un semplice script CDN plug-and-play. Per una successiva integrazione diretta occorre compilare e ospitare questi asset e collegare le coordinate RA/DEC all'API del motore.
+1. Carica tutti i file di questo ZIP nella root della repository, mantenendo la cartella `.github`.
+2. Apri **Settings → Pages** nella repository GitHub.
+3. In **Build and deployment → Source**, seleziona **GitHub Actions**.
+4. Fai un commit/push sul branch `main` oppure avvia manualmente il workflow da **Actions → Build Stellarium Engine and deploy site → Run workflow**.
+5. Attendi che il workflow termini. La prima compilazione può richiedere alcuni minuti.
 
-Repository ufficiale: https://github.com/Stellarium/stellarium-web-engine
+Il workflow deve poter accedere a GitHub e scaricare il repository ufficiale Stellarium durante la build. I file `.js` e `.wasm` generati vengono creati durante l'azione: non sono inclusi nello ZIP sorgente.
 
-Licenza: AGPL-3.0 oppure licenza commerciale alternativa. Verificare e rispettare i termini prima della distribuzione.
+### Test locale
 
-## Anteprima locale
-
-Apri `index.html` oppure avvia un server statico:
+Per testare il sito in locale occorre prima compilare il motore seguendo le istruzioni ufficiali Stellarium Web Engine (`make js`) e copiare `build/stellarium-web-engine.js` e `build/stellarium-web-engine.wasm` in `assets/stellarium/`. Poi avvia un server statico dalla root:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Poi visita `http://localhost:8000`.
-
-## Pubblicazione su GitHub Pages
-
-1. Carica i file nella root della repository.
-2. Apri **Settings → Pages**.
-3. In **Build and deployment**, seleziona **Deploy from a branch**.
-4. Seleziona il branch `main` e la cartella `/ (root)`, quindi salva.
+Apri `http://localhost:8000`. Non aprire `index.html` direttamente con `file://`, perché il browser blocca il caricamento WASM.
 
 ## Coordinate preimpostate
 
 - RA: `18 05 48.5`
 - DEC: `-30 25 26.7`
+
+## Licenza e attribuzione
+
+Stellarium Web Engine è distribuito secondo i termini della **GNU AGPL v3** oppure con licenza commerciale alternativa. Il workflow copia nel sito anche il file di licenza ufficiale. Prima della pubblicazione, verifica che l'uso e la distribuzione del motore siano compatibili con i termini AGPL; se necessario, consulta Stellarium per una licenza commerciale.
+
+Repository ufficiale: https://github.com/Stellarium/stellarium-web-engine

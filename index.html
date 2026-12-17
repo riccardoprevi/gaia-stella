@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="assets/stellarium/stellarium-web-engine.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -114,22 +115,17 @@
           <div><span class="map-overline">LA MAPPA DEL CIELO</span><h3>Il tuo punto nell'universo</h3></div>
           <span class="map-status" id="map-status"><i></i> IN ATTESA</span>
         </div>
-        <div class="map-frame map-frame--stellarium">
-          <iframe
-            id="stellarium-frame"
-            src="https://stellarium-web.org/"
-            title="Stellarium Web — planetario astronomico interattivo"
-            loading="lazy"
-            allow="fullscreen; clipboard-read; clipboard-write"
-            referrerpolicy="strict-origin-when-cross-origin">
-          </iframe>
-          <div class="stellarium-corner-label"><span class="stellarium-live-dot"></span> STELLARIUM WEB</div>
+        <div class="map-frame map-frame--engine" id="stellarium-engine-container">
+          <canvas id="stellarium-canvas" aria-label="Mappa astronomica interattiva di Stellarium Web Engine"></canvas>
+          <div class="engine-loading" id="engine-loading" role="status">✦ &nbsp; Preparazione del cielo stellato…</div>
+          <div class="stellarium-corner-label"><span class="stellarium-live-dot"></span> STELLARIUM WEB ENGINE</div>
+          <div class="engine-target-label" id="engine-target-label" hidden>✦ &nbsp; LA STELLA DI GAIA</div>
         </div>
         <div class="map-footer">
           <div><span class="map-footer-label">POSIZIONE DELLA STELLA</span><strong id="coordinate-output">18h 05m 48.5s&nbsp; / &nbsp;−30° 25′ 26.7″</strong></div>
           <a class="text-button" href="https://stellarium-web.org/" target="_blank" rel="noopener noreferrer">APRI STELLARIUM IN UNA NUOVA SCHEDA <span>↗</span></a>
         </div>
-        <p class="map-disclaimer">La mappa è fornita da Stellarium Web. Le coordinate della stella di Gaia sono riportate qui sotto come riferimento: per centrare manualmente il campo nel planetario, usa i valori RA e DEC del certificato.</p>
+        <p class="map-disclaimer">Il planetario è renderizzato direttamente da Stellarium Web Engine. La stella evidenziata è il punto indicato dalle coordinate inserite; puoi esplorare il cielo trascinando la mappa e usando lo zoom.</p>
       </div>
     </section>
 
