@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="Un piccolo angolo di universo dedicato a Gaia. Trova la tua stella e custodisci per sempre le sue coordinate.">
+  <title>Una stella per Gaia ✦</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js" charset="utf-8" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true">
+    <span class="star star--1"></span><span class="star star--2"></span><span class="star star--3"></span>
+    <span class="star star--4"></span><span class="star star--5"></span><span class="star star--6"></span>
+    <span class="star star--7"></span><span class="star star--8"></span><span class="star star--9"></span>
+    <span class="star star--10"></span><span class="star star--11"></span><span class="star star--12"></span>
+    <span class="shooting-star"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Una stella per Gaia, torna all'inizio">
+      <span class="brand-mark">✦</span><span>UNIVERSO PERSONALE</span>
+    </a>
+    <span class="topbar-note">UN DONO CHE BRILLA PER SEMPRE</span>
+  </header>
+
+  <main>
+    <section class="hero" id="inizio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PER GAIA, CON AFFETTO <span class="eyebrow-line"></span></p>
+        <h1>C'è un pezzo<br>di universo<br><em>che porta te.</em></h1>
+        <p class="hero-description">Tra miliardi di stelle, una ha un posto speciale in questa storia. E oggi puoi scoprire esattamente dove si trova.</p>
+        <a class="button button--gold" href="#scopri">
+          <span>SCOPRI LA TUA STELLA</span><span class="button-arrow">↗</span>
+        </a>
+        <div class="hero-footnote"><span class="tiny-star">✧</span> Un piccolo regalo, grande quanto il cielo.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit--one"></div>
+        <div class="orbit orbit--two"></div>
+        <div class="orbit orbit--three"></div>
+        <div class="planet-glow"></div>
+        <div class="main-star"><span>✦</span></div>
+        <div class="constellation constellation--a"><i></i><i></i><i></i><i></i><svg viewBox="0 0 170 110"><path d="M8 88 49 17 95 54 151 9"/></svg></div>
+        <div class="constellation constellation--b"><i></i><i></i><i></i><svg viewBox="0 0 120 100"><path d="M8 12 54 78 108 25"/></svg></div>
+        <div class="art-label art-label--top">18h 05m 48.5s <span>RA</span></div>
+        <div class="art-label art-label--bottom">−30° 25′ 26.7″ <span>DEC</span></div>
+        <div class="art-caption">A LITTLE PIECE OF INFINITY</div>
+      </div>
+      <a class="scroll-cue" href="#dedica" aria-label="Scorri verso il basso"><span></span> SCOPRI LA DEDICA</a>
+    </section>
+
+    <section class="dedication section-wrap" id="dedica">
+      <div class="section-kicker">01 / UNA DEDICA</div>
+      <div class="dedication-inner">
+        <span class="quote-mark">“</span>
+        <p>Ci sono cose che non si possono mettere in una scatola. Alcune si possono solo guardare, immaginare e sentire un po' più vicine.</p>
+        <p class="dedication-small">Questa stella è una di quelle. Da oggi, ogni volta che guarderai il cielo, saprai che da qualche parte nell'universo c'è un piccolo punto che ti ricorderà quanto sei speciale.</p>
+        <div class="signature">Con affetto, <span>per Gaia</span> <b>✦</b></div>
+      </div>
+    </section>
+
+    <section class="explorer section-wrap" id="scopri">
+      <div class="section-kicker">02 / IL TUO PICCOLO UNIVERSO</div>
+      <div class="explorer-heading">
+        <div>
+          <p class="eyebrow">IL CIELO TI ASPETTA</p>
+          <h2>Trova la tua <em>stella.</em></h2>
+        </div>
+        <p class="explorer-intro">Inserisci le coordinate che trovi sul certificato. Al resto pensiamo noi: ti porteremo nel punto esatto del cielo.</p>
+      </div>
+
+      <div class="coordinate-card">
+        <div class="card-topline"><span>COORDINATE CELESTI</span><span class="live-dot">SISTEMA EQUATORIALE</span></div>
+        <form id="coordinate-form" novalidate>
+          <div class="coordinate-group">
+            <div class="coordinate-title">
+              <div><span class="coordinate-symbol">α</span><div><h3>Ascensione retta</h3><p>Right Ascension · RA</p></div></div>
+              <span class="coordinate-hint">ORE · MINUTI · SECONDI</span>
+            </div>
+            <div class="fields fields--ra">
+              <label class="field"><span>ORE</span><input id="ra-hours" name="ra-hours" type="number" inputmode="numeric" min="0" max="23" step="1" value="18" required aria-label="Ore ascensione retta"></label>
+              <label class="field"><span>MINUTI</span><input id="ra-minutes" name="ra-minutes" type="number" inputmode="numeric" min="0" max="59" step="1" value="5" required aria-label="Minuti ascensione retta"></label>
+              <label class="field"><span>SECONDI</span><input id="ra-seconds" name="ra-seconds" type="number" inputmode="decimal" min="0" max="59.999" step="0.1" value="48.5" required aria-label="Secondi ascensione retta"></label>
+            </div>
+          </div>
+          <div class="coordinate-divider"><span>✦</span></div>
+          <div class="coordinate-group">
+            <div class="coordinate-title">
+              <div><span class="coordinate-symbol">δ</span><div><h3>Declinazione</h3><p>Declination · DEC</p></div></div>
+              <span class="coordinate-hint">GRADI · PRIMI · SECONDI</span>
+            </div>
+            <div class="fields fields--dec">
+              <label class="field field--sign"><span>SEGNO</span><select id="dec-sign" name="dec-sign" aria-label="Segno declinazione"><option value="-">−</option><option value="+">+</option></select></label>
+              <label class="field"><span>GRADI</span><input id="dec-degrees" name="dec-degrees" type="number" inputmode="numeric" min="0" max="90" step="1" value="30" required aria-label="Gradi declinazione"></label>
+              <label class="field"><span>PRIMI</span><input id="dec-minutes" name="dec-minutes" type="number" inputmode="numeric" min="0" max="59" step="1" value="25" required aria-label="Primi declinazione"></label>
+              <label class="field"><span>SECONDI</span><input id="dec-seconds" name="dec-seconds" type="number" inputmode="decimal" min="0" max="59.999" step="0.1" value="26.7" required aria-label="Secondi declinazione"></label>
+            </div>
+          </div>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+          <button class="button button--gold button--full" type="submit"><span>PORTAMI ALLA STELLA</span><span class="button-arrow">↗</span></button>
+          <p class="form-note"><span>✧</span> Puoi modificare i valori in qualsiasi momento.</p>
+        </form>
+      </div>
+
+      <div class="map-section" id="mappa">
+        <div class="map-heading">
+          <div><span class="map-overline">LA MAPPA DEL CIELO</span><h3>Il tuo punto nell'universo</h3></div>
+          <span class="map-status" id="map-status"><i></i> IN ATTESA</span>
+        </div>
+        <div class="map-frame">
+          <div id="aladin-lite-div" aria-label="Mappa astronomica interattiva"></div>
+          <div class="map-loading" id="map-loading"><span class="loader-star">✦</span><p>Stiamo preparando il cielo...</p></div>
+          <div class="map-crosshair" aria-hidden="true">✧</div>
+        </div>
+        <div class="map-footer">
+          <div><span class="map-footer-label">POSIZIONE DELLA STELLA</span><strong id="coordinate-output">18h 05m 48.5s&nbsp; / &nbsp;−30° 25′ 26.7″</strong></div>
+          <button class="text-button" id="center-star" type="button">CENTRA LA STELLA <span>↗</span></button>
+        </div>
+        <p class="map-disclaimer">Mappa astronomica interattiva fornita da Aladin Lite · Centre de Données astronomiques de Strasbourg.</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-star">✦</div>
+      <p class="eyebrow">INFINITO È SOLO UN ALTRO MODO PER DIRE</p>
+      <h2>Che sei <em>unica.</em></h2>
+      <p class="closing-copy">Buon compleanno, Gaia.<br>Che tu possa continuare a brillare, ovunque ti porti la vita.</p>
+      <div class="closing-signature">CON AFFETTO <span>✧</span></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a href="#inizio">✦ UNA STELLA PER GAIA</a><span>FATTO CON IL CUORE, FINO ALLE STELLE.</span><a href="#inizio" class="back-top">TORNA SU ↑</a></footer>
+</body>
+</html>
