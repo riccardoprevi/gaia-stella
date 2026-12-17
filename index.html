@@ -114,21 +114,22 @@
           <div><span class="map-overline">LA MAPPA DEL CIELO</span><h3>Il tuo punto nell'universo</h3></div>
           <span class="map-status" id="map-status"><i></i> IN ATTESA</span>
         </div>
-        <div class="map-frame map-frame--custom">
-          <canvas id="star-map" role="img" aria-label="Mappa stellare illustrativa personalizzata con la posizione della stella di Gaia evidenziata"></canvas>
-          <div class="map-overlay map-overlay--top"><span>SKY CHART · ICRS</span><span>✦ GAIA'S STAR</span></div>
-          <div class="map-overlay map-overlay--bottom"><span>18h 05m 48.5s</span><span>−30° 25′ 26.7″</span></div>
-          <div class="map-controls" aria-label="Controlli della mappa">
-            <button type="button" id="zoom-in" aria-label="Ingrandisci la mappa">+</button>
-            <button type="button" id="zoom-out" aria-label="Riduci la mappa">−</button>
-          </div>
-          <div class="map-target-caption" aria-hidden="true"><i></i> LA TUA STELLA</div>
+        <div class="map-frame map-frame--stellarium">
+          <iframe
+            id="stellarium-frame"
+            src="https://stellarium-web.org/"
+            title="Stellarium Web — planetario astronomico interattivo"
+            loading="lazy"
+            allow="fullscreen; clipboard-read; clipboard-write"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+          <div class="stellarium-corner-label"><span class="stellarium-live-dot"></span> STELLARIUM WEB</div>
         </div>
         <div class="map-footer">
           <div><span class="map-footer-label">POSIZIONE DELLA STELLA</span><strong id="coordinate-output">18h 05m 48.5s&nbsp; / &nbsp;−30° 25′ 26.7″</strong></div>
-          <button class="text-button" id="center-star" type="button">CENTRA LA STELLA <span>↗</span></button>
+          <a class="text-button" href="https://stellarium-web.org/" target="_blank" rel="noopener noreferrer">APRI STELLARIUM IN UNA NUOVA SCHEDA <span>↗</span></a>
         </div>
-        <p class="map-disclaimer">Illustrazione stellare personalizzata: le stelle decorative non rappresentano un catalogo astronomico in scala.</p>
+        <p class="map-disclaimer">La mappa è fornita da Stellarium Web. Le coordinate della stella di Gaia sono riportate qui sotto come riferimento: per centrare manualmente il campo nel planetario, usa i valori RA e DEC del certificato.</p>
       </div>
     </section>
 
