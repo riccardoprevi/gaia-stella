@@ -13,6 +13,7 @@
   const loading = document.getElementById("engine-loading");
   const targetLabel = document.getElementById("engine-target-label");
   const canvas = document.getElementById("stellarium-canvas");
+  const recenterButton = document.getElementById("map-recenter");
   const get = id => document.getElementById(id);
   const number = id => Number.parseFloat(get(id).value);
   let engine = null;
@@ -133,6 +134,11 @@
       }
     });
   }
+
+  recenterButton.addEventListener("click", () => {
+    if (!engineReady) return;
+    focusTarget(readCoordinates());
+  });
 
   form.addEventListener("submit", event => {
     event.preventDefault();

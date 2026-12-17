@@ -117,9 +117,14 @@
         </div>
         <div class="map-frame map-frame--engine" id="stellarium-engine-container">
           <canvas id="stellarium-canvas" aria-label="Mappa astronomica interattiva di Stellarium Web Engine"></canvas>
-          <div class="engine-loading" id="engine-loading" role="status">✦ &nbsp; Preparazione del cielo stellato…</div>
-          <div class="stellarium-corner-label"><span class="stellarium-live-dot"></span> STELLARIUM WEB ENGINE</div>
-          <div class="engine-target-label" id="engine-target-label" hidden>✦ &nbsp; LA STELLA DI GAIA</div>
+          <div class="map-cinematic-vignette" aria-hidden="true"></div>
+          <div class="map-cinematic-grain" aria-hidden="true"></div>
+          <div class="map-hud map-hud--top-left"><span class="hud-live-dot"></span><span>DEEP SKY OBSERVATORY</span></div>
+          <div class="map-hud map-hud--top-right" id="engine-target-label" hidden><span class="hud-target-star">✦</span> GAIA · TARGET LOCK</div>
+          <div class="target-reticle" aria-hidden="true"><span class="reticle-ring"></span><span class="reticle-cross reticle-cross--h"></span><span class="reticle-cross reticle-cross--v"></span><span class="reticle-core">✦</span></div>
+          <div class="map-hud map-hud--bottom-left"><span class="hud-overline">ESPLORAZIONE CELESTE</span><span class="hud-instruction">TRASCINA PER ESPLORARE <i>·</i> SCORRI PER ZOOM</span></div>
+          <button class="map-recenter" id="map-recenter" type="button" aria-label="Riporta la visuale sulla stella di Gaia"><span>✦</span> RITORNA ALLA STELLA</button>
+          <div class="engine-loading" id="engine-loading" role="status"><span class="loading-symbol">✦</span><span>PREPARAZIONE DEL CIELO STELLATO</span><i class="loading-line"></i></div>
         </div>
         <div class="map-footer">
           <div><span class="map-footer-label">POSIZIONE DELLA STELLA</span><strong id="coordinate-output">18h 05m 48.5s&nbsp; / &nbsp;−30° 25′ 26.7″</strong></div>
